@@ -1,0 +1,1199 @@
+/* ===== Базовые настройки и палитра Garry's Mod ===== */
+:root {
+    --bg-dark: #181a1f;
+    --bg-panel: #21252b;
+    --bg-input: #14161a;
+    --border-color: #2f343d;
+    --gmod-blue: #1194f0;
+    --gmod-blue-hover: #2da5f8;
+    --gmod-frame-header: #1e6fb8;
+    --gmod-frame-bg: rgba(34, 38, 44, 0.94);
+    --danger: #d94343;
+    --danger-hover: #eb5252;
+    --text-main: #e6e9ef;
+    --text-muted: #8b949e;
+    --grid-line: rgba(255, 255, 255, 0.04);
+    --grid-line-bold: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-size: 13px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ===== Верхняя панель (Topbar) ===== */
+.topbar {
+    height: 52px;
+    background-color: var(--bg-panel);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-badge {
+    background-color: var(--gmod-blue);
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+}
+
+.logo h1 {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.topbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.grid-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.grid-toggle input {
+    accent-color: var(--gmod-blue);
+    cursor: pointer;
+}
+
+/* ===== Кнопки интерфейса ===== */
+.btn {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s, transform 0.05s;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-primary {
+    background-color: var(--gmod-blue);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: var(--gmod-blue-hover);
+}
+
+.btn-danger {
+    background-color: rgba(217, 67, 67, 0.15);
+    color: #ff7b7b;
+    border: 1px solid rgba(217, 67, 67, 0.3);
+}
+
+.btn-danger:hover {
+    background-color: var(--danger);
+    color: #fff;
+}
+
+/* ===== Рабочая область и боковые панели ===== */
+.workspace {
+    display: flex;
+    flex: 1;
+    height: calc(100vh - 52px);
+}
+
+.sidebar {
+    width: 260px;
+    background-color: var(--bg-panel);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.sidebar-left {
+    border-right: 1px solid var(--border-color);
+}
+
+.sidebar-right {
+    width: 280px;
+    border-left: 1px solid var(--border-color);
+}
+
+.sidebar h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.hint {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+}
+
+/* ===== Список компонентов Derma ===== */
+.component-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.comp-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 9px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.comp-btn:hover {
+    border-color: var(--gmod-blue);
+    background-color: #1a222d;
+}
+
+.comp-btn .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 22px;
+    background-color: rgba(17, 148, 240, 0.15);
+    color: var(--gmod-blue);
+    border-radius: 3px;
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 11px;
+}
+
+/* ===== Центральный холст с фоном из GMod и сеткой ===== */
+.canvas-area {
+    --canvas-bg: url('bg1.png');
+    flex: 1;
+    background-color: #131519;
+    background-image: 
+        linear-gradient(to right, var(--grid-line-bold) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line-bold) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        var(--canvas-bg);
+    background-size: 50px 50px, 50px 50px, 10px 10px, 10px 10px, 100% 100%;
+    background-position: 0 0, 0 0, 0 0, 0 0, center;
+    background-repeat: repeat, repeat, repeat, repeat, no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: auto;
+}
+
+
+
+.canvas-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== Окно DFrame в стиле GMod ===== */
+.derma-frame {
+    position: relative;
+    width: 500px;
+    height: 350px;
+    background-color: var(--gmod-frame-bg);
+    border: 1px solid #101216;
+    border-radius: 4px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+}
+
+.derma-frame-header {
+    height: 24px;
+    background: linear-gradient(180deg, #2780d1 0%, var(--gmod-frame-header) 100%);
+    border-bottom: 1px solid #134a7c;
+    border-radius: 3px 3px 0 0;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+.frame-close-btn {
+    font-size: 11px;
+    opacity: 0.85;
+}
+
+.derma-frame-body {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ===== Стилизация дочерних элементов Derma на холсте ===== */
+.derma-el {
+    position: absolute;
+    cursor: move;
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+}
+
+/* Выделение активного элемента */
+.selected {
+    outline: 1px dashed var(--gmod-blue);
+    outline-offset: 1px;
+}
+
+/* Маркер изменения размера (Resize handle) */
+.resize-handle {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 10px;
+    height: 10px;
+    background-color: var(--gmod-blue);
+    cursor: nwse-resize;
+    border-top-left-radius: 2px;
+    opacity: 0;
+    transition: opacity 0.1s;
+}
+
+.selected > .resize-handle,
+.derma-el:hover > .resize-handle {
+    opacity: 1;
+}
+
+/* Классы конкретных компонентов Derma */
+.el-DButton {
+    background: linear-gradient(180deg, #f4f5f7 0%, #dcdde1 100%);
+    color: #222;
+    border: 1px solid #7f8fa6;
+    border-radius: 3px;
+    justify-content: center;
+    font-weight: 500;
+    box-shadow: inset 0 1px 0 #fff;
+}
+
+.el-DLabel {
+    color: #ffffff;
+    justify-content: flex-start;
+    padding: 0 2px;
+}
+
+.el-DImage {
+    background-color: rgba(17, 148, 240, 0.12);
+    border: 1px dashed var(--gmod-blue);
+    color: var(--gmod-blue);
+    justify-content: center;
+    font-family: monospace;
+    font-size: 11px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.el-DNumSlider {
+    justify-content: space-between;
+    gap: 8px;
+    color: #fff;
+    padding: 0 4px;
+}
+
+.el-DNumSlider .slider-track {
+    flex: 1;
+    height: 4px;
+    background-color: #555b66;
+    border-radius: 2px;
+    position: relative;
+}
+
+.el-DNumSlider .slider-knob {
+    position: absolute;
+    top: -5px;
+    left: 40%;
+    width: 10px;
+    height: 14px;
+    background-color: #e6e9ef;
+    border: 1px solid #222;
+    border-radius: 2px;
+}
+
+.el-DCheckBoxLabel {
+    gap: 6px;
+    color: #fff;
+}
+
+.el-DCheckBoxLabel .checkbox-box {
+    width: 14px;
+    height: 14px;
+    background-color: #fff;
+    border: 1px solid #555;
+    border-radius: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #111;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.el-DTextEntry {
+    background-color: #ffffff;
+    color: #222222;
+    border: 1px solid #666;
+    border-radius: 2px;
+    padding: 0 6px;
+}
+
+.el-DPanel {
+    background-color: rgba(20, 22, 26, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+/* ===== Правая панель свойств (Inspector) ===== */
+.prop-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+}
+
+.prop-row {
+    display: flex;
+    gap: 10px;
+}
+
+.prop-row .prop-group {
+    flex: 1;
+}
+
+.prop-group label {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.prop-group input[type="text"],
+.prop-group input[type="number"] {
+    width: 100%;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.prop-group input:focus {
+    border-color: var(--gmod-blue);
+}
+
+.prop-group input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.prop-group input[type="color"] {
+    width: 100%;
+    height: 30px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px;
+}
+
+.prop-actions {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+}
+
+.prop-actions .btn {
+    width: 100%;
+}
+
+/* ===== Модальное окно с GLua кодом ===== */
+.modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal-content {
+    width: 640px;
+    max-width: 92vw;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.modal-header h3 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+color: #fff;
+}
+
+.modal-body {
+padding: 16px 18px;
+}
+
+.modal-body code {
+background-color: var(--bg-input);
+padding: 2px 5px;
+border-radius: 3px;
+color: var(--gmod-blue);
+}
+
+#glua-output {
+width: 100%;
+height: 320px;
+background-color: var(--bg-input);
+color: #a5d6ff;
+border: 1px solid var(--border-color);
+border-radius: 4px;
+padding: 12px;
+font-family: 'Consolas', 'Courier New', monospace;
+font-size: 12px;
+line-height: 1.5;
+resize: none;
+outline: none;
+user-select: text;
+}
+
+.modal-footer {
+padding: 12px 18px;
+border-top: 1px solid var(--border-color);
+display: flex;
+justify-content: flex-end;
+}
+
+/* ===== Блок настроек анимации в панели свойств ===== */
+.prop-divider {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 14px 0 12px 0;
+}
+
+.anim-section h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.prop-group select {
+    width: 100%;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.15s;
+}
+
+.prop-group select:focus {
+    border-color: var(--gmod-blue);
+}
+
+/* Ползунки времени и угла */
+.prop-group input[type="range"] {
+    width: 100%;
+    accent-color: var(--gmod-blue);
+    cursor: pointer;
+    margin-top: 2px;
+}
+
+.prop-group label span {
+    color: var(--gmod-blue);
+    font-weight: 600;
+}
+
+/* Галочка рандома угла */
+.checkbox-inline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-main);
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.checkbox-inline input {
+    accent-color: var(--gmod-blue);
+    cursor: pointer;
+}
+
+/* Кнопка предпросмотра анимации */
+.btn-secondary {
+    width: 100%;
+    background-color: rgba(17, 148, 240, 0.12);
+    color: var(--gmod-blue);
+    border: 1px solid rgba(17, 148, 240, 0.35);
+    margin-top: 4px;
+}
+
+.btn-secondary:hover {
+    background-color: var(--gmod-blue);
+    color: #fff;
+}
+
+/* ===== Анимации предпросмотра для окна DFrame ===== */
+.derma-frame {
+    transform-origin: center center;
+    --card-final-angle: 0deg;
+    --anim-duration: 0.4s;
+}
+
+/* 1. Затемнение (Fade) */
+@keyframes animFadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+}
+.play-fade {
+    animation: animFadeIn var(--anim-duration) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 2. Слайды с 4 сторон */
+@keyframes animSlideBottom {
+    from { opacity: 0; transform: translateY(140px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.play-slide-bottom {
+    animation: animSlideBottom var(--anim-duration) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes animSlideTop {
+    from { opacity: 0; transform: translateY(-140px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.play-slide-top {
+    animation: animSlideTop var(--anim-duration) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes animSlideLeft {
+    from { opacity: 0; transform: translateX(-180px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+.play-slide-left {
+    animation: animSlideLeft var(--anim-duration) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes animSlideRight {
+    from { opacity: 0; transform: translateX(180px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+.play-slide-right {
+    animation: animSlideRight var(--anim-duration) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 3. Раздача игральной карты (вылет снизу слева/справа + поворот) */
+@keyframes animCardLeft {
+    from {
+        opacity: 0;
+        transform: translate(-160px, 180px) rotate(-35deg) scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: translate(0, 0) rotate(var(--card-final-angle)) scale(1);
+    }
+}
+.play-card-left {
+    animation: animCardLeft var(--anim-duration) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes animCardRight {
+    from {
+        opacity: 0;
+        transform: translate(160px, 180px) rotate(35deg) scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: translate(0, 0) rotate(var(--card-final-angle)) scale(1);
+    }
+}
+.play-card-right {
+    animation: animCardRight var(--anim-duration) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ===== Стилизация секции внешнего вида DFrame ===== */
+.frame-style-section h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+/* Убираем градиент по умолчанию у шапки, чтобы работал выбор сплошного цвета,
+   и наследуем скругление верхних углов от родительского .derma-frame */
+.derma-frame {
+    overflow: hidden;
+}
+
+.derma-frame-header {
+    background: var(--gmod-frame-header);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 0;
+}
+
+.topbar-select {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+}
+.topbar-select:focus { border-color: var(--gmod-blue); }
+
+/* ===== Дерево элементов (Слои / Hierarchy) ===== */
+.hierarchy-section {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 180px;
+    margin-top: 4px;
+}
+
+.hierarchy-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.hierarchy-header h2 {
+    margin-bottom: 0;
+}
+
+.hint-inline {
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+.hierarchy-tree {
+    list-style: none;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 4px;
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.tree-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    color: var(--text-main);
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 0.1s, border-color 0.1s;
+}
+
+.tree-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.tree-item.active {
+    background-color: rgba(17, 148, 240, 0.18);
+    border-color: rgba(17, 148, 240, 0.45);
+    color: #fff;
+}
+
+/* Подсветка контейнера (MainFrame или DPanel) при перетаскивании в него */
+.tree-item.drag-over {
+    background-color: rgba(17, 148, 240, 0.3);
+    border: 1px dashed var(--gmod-blue);
+}
+
+.tree-item-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    flex: 1;
+}
+
+.tree-badge {
+    font-family: monospace;
+    font-size: 10px;
+    padding: 1px 4px;
+    border-radius: 2px;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--gmod-blue);
+    flex-shrink: 0;
+}
+
+.tree-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tree-rename-input {
+    width: 100%;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--gmod-blue);
+    color: #fff;
+    font-size: 12px;
+    padding: 1px 4px;
+    border-radius: 2px;
+    outline: none;
+}
+
+.tree-del-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 11px;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 2px;
+    opacity: 0.6;
+}
+
+.tree-del-btn:hover {
+    background-color: var(--danger);
+    color: #fff;
+    opacity: 1;
+}
+
+/* ===== Выравнивание текста и контур (Outline) на холсте ===== */
+.el-DLabel,
+.el-DButton {
+    padding: 0 6px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.align-left {
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.align-center {
+    justify-content: center;
+    text-align: center;
+}
+
+.align-right {
+    justify-content: flex-end;
+    text-align: right;
+}
+
+/* Чёткий чёрный контур в 1px вокруг букв, как в GMod */
+.text-outline {
+    text-shadow:
+        -1px -1px 0 #000,
+         1px -1px 0 #000,
+        -1px  1px 0 #000,
+         1px  1px 0 #000,
+         0px -1px 0 #000,
+         0px  1px 0 #000,
+        -1px  0px 0 #000,
+         1px  0px 0 #000;
+}
+
+/* ===== Стилизация DScrollPanel, DComboBox и DModelPanel на холсте ===== */
+.el-DScrollPanel {
+    background-color: rgba(15, 17, 21, 0.65);
+    border: 1px dashed rgba(255, 255, 255, 0.22);
+    border-radius: 3px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: block; /* Чтобы дочерние элементы внутри скролл-панели располагались нормально */
+}
+
+/* Тонкий скроллбар в стиле GMod для DScrollPanel */
+.el-DScrollPanel::-webkit-scrollbar {
+    width: 8px;
+}
+.el-DScrollPanel::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.25);
+}
+.el-DScrollPanel::-webkit-scrollbar-thumb {
+    background: #4b525e;
+    border-radius: 2px;
+}
+
+.el-DComboBox {
+    background: linear-gradient(180deg, #ffffff 0%, #e4e6eb 100%);
+    color: #222;
+    border: 1px solid #7f8fa6;
+    border-radius: 3px;
+    padding: 0 8px;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.el-DComboBox .combo-arrow {
+    font-size: 10px;
+    color: #444;
+    margin-left: 6px;
+}
+
+.el-DModelPanel {
+    background: radial-gradient(circle, rgba(35, 42, 54, 0.85) 0%, rgba(16, 18, 23, 0.95) 100%);
+    border: 1px solid rgba(17, 148, 240, 0.45);
+    border-radius: 4px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    color: var(--gmod-blue);
+    font-family: monospace;
+    font-size: 11px;
+    text-align: center;
+    padding: 6px;
+    overflow: hidden;
+}
+
+.el-DModelPanel .model-badge {
+    background-color: rgba(17, 148, 240, 0.18);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+.el-DModelPanel .model-path-label {
+    color: var(--text-muted);
+    font-size: 10px;
+    word-break: break-all;
+}
+/* ===== Индикация сортировки слоёв вверх / вниз в Hierarchy ===== */
+.tree-item.drag-over-top {
+    border-top: 2px solid var(--gmod-blue);
+}
+
+.tree-item.drag-over-bottom {
+    border-bottom: 2px solid var(--gmod-blue);
+}
+
+/* ===== Кнопки сохранения и загрузки макета ===== */
+.btn-secondary-top {
+    background-color: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary-top:hover {
+    border-color: var(--gmod-blue);
+    background-color: #1a222d;
+}
+
+/* ===== Отступ для кнопок действий в правой панели ===== */
+.prop-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* ===== Режим чистого предпросмотра (Глаз / Preview Mode) ===== */
+body.preview-mode .topbar,
+body.preview-mode .sidebar {
+    display: none !important;
+}
+
+body.preview-mode .workspace {
+    height: 100vh;
+}
+
+/* В режиме предпросмотра убираем координатную сетку — остаётся только чистый скриншот GMod */
+body.preview-mode .canvas-area {
+    background-image: var(--canvas-bg);
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Скрываем пунктирные рамки выделения и маркеры растягивания */
+body.preview-mode .selected {
+    outline: none !important;
+}
+
+body.preview-mode .resize-handle {
+    display: none !important;
+}
+
+body.preview-mode .derma-el {
+    cursor: default;
+}
+
+/* Плавающая полупрозрачная кнопка возврата в редактор */
+.exit-preview-btn {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 90;
+    opacity: 0.75;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    transition: opacity 0.15s, background-color 0.15s;
+}
+
+.exit-preview-btn:hover {
+    opacity: 1;
+}
+
+/* ===== Кастомный стиль кнопки (DButton.Paint) на холсте ===== */
+.el-DButton.custom-btn {
+    background: var(--btn-bg, #1194f0);
+    border: none;
+    box-shadow: none;
+    transition: background-color 0.12s ease;
+}
+
+.el-DButton.custom-btn:hover {
+    background: var(--btn-hover, #2da5f8);
+}
+
+/* ===== Эффект размытия фона (Blur) и обводки элементов ===== */
+.derma-frame {
+    backdrop-filter: blur(var(--frame-blur, 0px));
+    -webkit-backdrop-filter: blur(var(--frame-blur, 0px));
+    box-sizing: border-box;
+}
+
+.el-DPanel,
+.el-DScrollPanel,
+.el-DButton.custom-btn {
+    box-sizing: border-box;
+}
+
+/* ===== Стилизация прогресс-бара (DProgress) на холсте ===== */
+.el-DProgress {
+    background-color: #14161a;
+    overflow: hidden !important;
+    position: absolute;
+    display: block;
+    width: auto;
+    box-sizing: border-box;
+}
+
+.el-DProgress .progress-fill {
+    height: 100%;
+    background-color: #1194f0;
+    border-radius: inherit !important;
+    transition: width 0.1s ease;
+}
+
+
+/* ===== Исправление скругления шкалы прогресс-бара и стили Вкладок (DPropertySheet) ===== */
+.el-DProgress .progress-fill {
+    border-radius: inherit;
+}
+
+.el-DPropertySheet {
+    background-color: #1c2026;
+    border: 1px solid #3d4450;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.sheet-tabs-bar {
+    display: flex;
+    background-color: #14171c;
+    border-bottom: 1px solid #3d4450;
+    height: 24px;
+    flex-shrink: 0;
+    overflow-x: auto;
+}
+
+.sheet-tab-btn {
+    padding: 0 10px;
+    font-size: 11px;
+    line-height: 24px;
+    color: var(--text-muted);
+    background-color: #1a1e24;
+    border-right: 1px solid #2b313a;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.sheet-tab-btn.active {
+    background-color: #252b34;
+    color: #ffffff;
+    font-weight: bold;
+    border-bottom: 2px solid var(--gmod-blue);
+}
+
+.sheet-body {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ===== Позиционирование DFrame по краям экрана и невидимый режим (HUD) ===== */
+.canvas-area.anchor-top-center {
+    align-items: flex-start !important;
+    justify-content: center !important;
+}
+
+.canvas-area.anchor-bottom-center {
+    align-items: flex-end !important;
+    justify-content: center !important;
+}
+
+.canvas-area.anchor-top-left {
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+}
+
+.canvas-area.anchor-top-right {
+    align-items: flex-start !important;
+    justify-content: flex-end !important;
+}
+
+.canvas-area.anchor-bottom-left {
+    align-items: flex-end !important;
+    justify-content: flex-start !important;
+}
+
+.canvas-area.anchor-bottom-right {
+    align-items: flex-end !important;
+    justify-content: flex-end !important;
+}
+
+.canvas-area.anchor-custom {
+    display: block !important;
+}
+
+.canvas-area.anchor-custom .derma-frame {
+    position: absolute;
+}
+
+/* Скрытие крестика закрытия в шапке на холсте */
+.derma-frame.hide-close .frame-close-btn,
+.derma-frame.hide-close .derma-close {
+    display: none !important;
+}
+
+/* Полностью невидимое окно (без фона и верхней шапки — для HUD) */
+.derma-frame.frame-invisible {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    outline: 1px dashed rgba(255, 255, 255, 0.35);
+}
+
+.derma-frame.frame-invisible .frame-header,
+.derma-frame.frame-invisible .derma-header,
+.derma-frame.frame-invisible #frame-header {
+    display: none !important;
+}
+
+.derma-frame.frame-invisible .frame-body,
+.derma-frame.frame-invisible #frame-body {
+    height: 100% !important;
+    top: 0 !important;
+}
+
+/* В режиме «Глаз» (предпросмотр) пунктирная рамка невидимого окна тоже исчезает */
+body.preview-mode .derma-frame.frame-invisible {
+    outline: none !important;
+}
+
+.canvas-area {
+    position: relative !important;
+}
+
+#derma-frame {
+    position: absolute !important;
+    margin: 0 !important;
+}
+

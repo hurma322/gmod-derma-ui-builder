@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GMod Derma UI Builder — GLua Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Верхняя навигационная панель -->
+    <header class="topbar">
+        <div class="logo">
+            <span class="logo-badge">GLua</span>
+            <h1>Derma UI Editor V1.0.0</h1>
+        </div>
+        <div class="topbar-controls">
+            <select id="lang-select" class="topbar-select" title="Language / Язык">
+                <option value="ru">RU</option>
+                <option value="en">EN</option>
+            </select>
+            <label class="grid-toggle">
+                <input type="checkbox" id="snap-to-grid" checked>
+                <span data-i18n="snapGrid">Привязка к сетке (10px)</span>
+            </label>
+            <select id="export-mode" class="topbar-select" title="Режим адаптивности при экспорте">
+                <option value="px" data-i18n="modePx">Пиксели (px)</option>
+                <option value="rel" data-i18n="modeRel">Проценты (ScrW / ScrH)</option>
+            </select>
+
+            <select id="bg-select" class="topbar-select" title="Фон карты / Map Background">
+                <option value="bg1.png">gm_construct</option>
+                <option value="bg2.png">rp_downtown</option>
+                <option value="bg3.png">rp_bangclaw</option>
+                <option value="bg4.png">gm_russia</option>
+                <option value="bg5.png">gm_mallparking</option>
+            </select>
+            <button id="btn-preview-mode" class="btn btn-secondary-top" title="Режим предпросмотра (скрыть интерфейс)">👁</button>
+
+
+            <button id="btn-save-json" class="btn btn-secondary-top">💾 Сохранить макет</button>
+            <button id="btn-load-json" class="btn btn-secondary-top">📂 Загрузить макет</button>
+            <input type="file" id="json-file-input" accept=".json" class="hidden">
+
+
+            <button id="btn-clear" class="btn btn-danger" data-i18n="btnClear">Очистить холст</button>
+            <button id="btn-generate" class="btn btn-primary" data-i18n="btnGenerate">Сгенерировать GLua</button>
+
+        </div>
+    </header>
+
+    <!-- Основная рабочая область -->
+    <main class="workspace">
+        
+        <!-- Левая панель: Палитра элементов Derma -->
+        <aside class="sidebar sidebar-left">
+                        <h2 data-i18n="elementsTitle">Элементы Derma</h2>
+            <p class="hint" data-i18n="elementsHint">Нажмите, чтобы добавить на окно</p>
+            
+            <div class="component-list">
+                <button class="comp-btn" data-type="DButton"><span class="icon">[Btn]</span> <span data-i18n="compButton">Кнопка (DButton)</span></button>
+                <button class="comp-btn" data-type="DLabel"><span class="icon">Aa</span> <span data-i18n="compLabel">Текст (DLabel)</span></button>
+                <button class="comp-btn" data-type="DImage"><span class="icon">Img</span> <span data-i18n="compImage">Изображение (DImage)</span></button>
+                <button class="comp-btn" data-type="DNumSlider"><span class="icon">-o-</span> <span data-i18n="compSlider">Ползунок (DNumSlider)</span></button>
+                <button class="comp-btn" data-type="DCheckBoxLabel"><span class="icon">[✓]</span> <span data-i18n="compCheck">Галочка (DCheckBoxLabel)</span></button>
+                <button class="comp-btn" data-type="DTextEntry"><span class="icon">|__</span> <span data-i18n="compEntry">Поле ввода (DTextEntry)</span></button>
+                <button class="comp-btn" data-type="DPanel"><span class="icon">▭</span> <span data-i18n="compPanel">Панель (DPanel)</span></button>
+                <button class="comp-btn" data-type="DScrollPanel"><span class="icon">⇕</span> <span data-i18n="compScroll">Скролл-панель (DScrollPanel)</span></button>
+                <button class="comp-btn" data-type="DComboBox"><span class="icon">[▼]</span> <span data-i18n="compCombo">Список (DComboBox)</span></button>
+                <button class="comp-btn" data-type="DModelPanel"><span class="icon">3D</span> <span data-i18n="compModel">3D Модель (DModelPanel)</span></button>
+                <button class="comp-btn" data-type="DProgress"><span class="icon">[■■_]</span> Прогресс-бар (DProgress)</button>
+                <button class="comp-btn" data-type="DPropertySheet"><span class="icon">[📑]</span> Вкладки (DPropertySheet)</button>
+
+
+            </div>
+
+            <div class="hierarchy-section">
+                <hr class="prop-divider">
+                <div class="hierarchy-header">
+                    <h2 data-i18n="layersTitle">Слои (Hierarchy)</h2>
+                    <span class="hint-inline" data-i18n="layersHint">Перетащите на DPanel</span>
+                </div>
+                <ul id="hierarchy-tree" class="hierarchy-tree"></ul>
+            </div>
+
+
+            </div>
+        </aside>
+
+        <!-- Центральная часть: Интерактивный холст -->
+        <section class="canvas-area">
+            <div class="canvas-wrapper" id="canvas-wrapper">
+                <!-- Главное окно DFrame -->
+                <div id="derma-frame" class="derma-frame selected" data-id="frame" data-type="DFrame">
+                    <div class="derma-frame-header" id="frame-header">
+                        <span id="frame-title-display">Derma Window</span>
+                        <span class="frame-close-btn">✕</span>
+                    </div>
+                    <div class="derma-frame-body" id="frame-body">
+                        <!-- Сюда будут добавляться дочерние элементы -->
+                    </div>
+                    <!-- Маркер изменения размера самого DFrame -->
+                    <div class="resize-handle" data-target="frame"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Правая панель: Инспектор свойств -->
+        <aside class="sidebar sidebar-right">
+            <h2>Свойства элемента</h2>
+            <div id="properties-panel">
+                <div class="prop-group">
+                    <label>Тип элемента:</label>
+                    <input type="text" id="prop-type" value="DFrame" disabled>
+                </div>
+
+                <div class="prop-group">
+                    <label>Имя переменной (GLua):</label>
+                    <input type="text" id="prop-varname" value="MainFrame">
+                </div>
+
+                <div class="prop-row">
+                    <div class="prop-group">
+                        <label>Позиция X:</label>
+                        <input type="number" id="prop-x" value="0">
+                    </div>
+                    <div class="prop-group">
+                        <label>Позиция Y:</label>
+                        <input type="number" id="prop-y" value="0">
+                    </div>
+                </div>
+
+                <!-- Быстрое центрирование по X и Y (для элементов без Dock) -->
+                <div class="prop-row hidden" id="group-center-btns">
+                    <button type="button" id="btn-center-x" class="btn btn-secondary" style="font-size: 11px; padding: 5px;">Центр по X</button>
+                    <button type="button" id="btn-center-y" class="btn btn-secondary" style="font-size: 11px; padding: 5px;">Центр по Y</button>
+                </div>
+
+
+                <div class="prop-row">
+                    <div class="prop-group">
+                        <label>Ширина (W):</label>
+                        <input type="number" id="prop-w" value="500">
+                    </div>
+                    <div class="prop-group">
+                        <label>Высота (H):</label>
+                        <input type="number" id="prop-h" value="350">
+                    </div>
+                </div>
+
+                <!-- Динамические свойства (Текст, Путь к картинке, Мин/Макс слайдера) -->
+                <div class="prop-group" id="group-text">
+                    <label id="label-text">Заголовок / Текст:</label>
+                    <input type="text" id="prop-text" value="Derma Window">
+                </div>
+
+                <div class="prop-group hidden" id="group-image">
+                    <label>Путь к материалу (VMT/PNG):</label>
+                    <input type="text" id="prop-image" placeholder="icon16/star.png">
+                </div>
+
+                <!-- Настройки для DComboBox (варианты через запятую) -->
+                <div class="prop-group hidden" id="group-combo">
+                    <label>Пункты списка (через запятую):</label>
+                    <input type="text" id="prop-combo-choices" value="Вариант 1, Вариант 2, Вариант 3">
+                </div>
+
+                <!-- Настройки для DModelPanel (путь к .mdl и угол обзора FOV) -->
+                <div id="group-model" class="hidden">
+                    <div class="prop-group">
+                        <label>Путь к модели (.mdl):</label>
+                        <input type="text" id="prop-model-path" value="models/player/kleiner.mdl">
+                    </div>
+                    <div class="prop-group">
+                        <label>Угол обзора (FOV): <span id="model-fov-val">45</span></label>
+                        <input type="range" id="prop-model-fov" min="15" max="90" step="1" value="45">
+                    </div>
+                </div>
+
+                <!-- Настройки для DProgress (прогресс-бар) -->
+                <div id="group-progress" class="hidden">
+                    <div class="prop-group">
+                        <label>Заполнение (%): <span id="progress-val-display">65</span>%</label>
+                        <input type="range" id="prop-progress-val" min="0" max="100" step="1" value="65">
+                    </div>
+
+                    <div class="prop-row">
+                        <div class="prop-group">
+                            <label>Цвет полоски:</label>
+                            <input type="color" id="prop-progress-fill" value="#1194f0">
+                        </div>
+                        <div class="prop-group">
+                            <label>Фон полоски:</label>
+                            <input type="color" id="prop-progress-bg" value="#14161a">
+                        </div>
+                    </div>
+
+                    <div class="prop-row">
+                        <div class="prop-group">
+                            <label>Скругление (px):</label>
+                            <input type="number" id="prop-progress-radius" value="4" min="0" max="20">
+                        </div>
+                        <div class="prop-group">
+                            <label>Обводка (px):</label>
+                            <input type="number" id="prop-progress-border-w" value="0" min="0" max="8">
+                        </div>
+                    </div>
+
+                    <div class="prop-group">
+                        <label>Цвет обводки:</label>
+                        <input type="color" id="prop-progress-border-col" value="#3d4450">
+                    </div>
+                </div>
+
+                <!-- Настройки для DPropertySheet (Вкладки / Разделы) -->
+                <div id="group-tabs" class="hidden">
+                    <div class="prop-group">
+                        <label>Названия вкладок (через запятую):</label>
+                        <input type="text" id="prop-tabs-list" value="Главная, Настройки, Инфо">
+                    </div>
+                    <div class="prop-group">
+                        <label>Активная вкладка в редакторе:</label>
+                        <select id="prop-active-tab"></select>
+                    </div>
+                    <p class="hint" style="margin-bottom: 10px;">Перетащите элементы на DPropertySheet в дереве слоёв — они попадут в выбранную вкладку.</p>
+                </div>
+
+
+                <div class="prop-row hidden" id="group-slider">
+                    <div class="prop-group">
+                        <label>Мин:</label>
+                        <input type="number" id="prop-min" value="0">
+                    </div>
+                    <div class="prop-group">
+                        <label>Макс:</label>
+                        <input type="number" id="prop-max" value="100">
+                    </div>
+                </div>
+
+                <div class="prop-group" id="group-color">
+                    <label>Цвет текста / фона:</label>
+                    <input type="color" id="prop-color" value="#ffffff">
+
+                    <!-- Настройка обводки для DPanel и DScrollPanel -->
+                    <div id="group-panel-border" class="hidden" style="margin-top: 8px;">
+                        <div class="prop-row">
+                            <div class="prop-group">
+                                <label>Обводка панели (px):</label>
+                                <input type="number" id="prop-panel-border-w" value="0" min="0" max="10">
+                            </div>
+                            <div class="prop-group">
+                                <label>Цвет обводки:</label>
+                                <input type="color" id="prop-panel-border-col" value="#3d4450">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Настройки кастомного фона кнопки (только для DButton) -->
+                <div id="group-button-style" class="hidden">
+                    <label class="checkbox-inline">
+                        <input type="checkbox" id="prop-btn-custom">
+                        Свой фон кнопки (Paint)
+                    </label>
+
+                    <div id="btn-style-fields" class="hidden">
+                        <div class="prop-row">
+                            <div class="prop-group">
+                                <label>Фон кнопки:</label>
+                                <input type="color" id="prop-btn-bg" value="#1194f0">
+                            </div>
+                            <div class="prop-group">
+                                <label>При наведении:</label>
+                                <input type="color" id="prop-btn-hover" value="#2da5f8">
+                            </div>
+                        </div>
+
+                        <div class="prop-group">
+                            <label>Скругление кнопки: <span id="btn-radius-val">4</span> px</label>
+                            <input type="range" id="prop-btn-radius" min="0" max="20" step="2" value="4">
+                        </div>
+
+                        <div class="prop-row">
+                            <div class="prop-group">
+                                <label>Обводка кнопки (px):</label>
+                                <input type="number" id="prop-btn-border-w" value="0" min="0" max="10">
+                            </div>
+                            <div class="prop-group">
+                                <label>Цвет обводки:</label>
+                                <input type="color" id="prop-btn-border-col" value="#ffffff">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <div class="prop-actions">
+                    <button id="btn-duplicate-el" class="btn btn-secondary hidden">Дублировать (Ctrl+D)</button>
+                    <button id="btn-delete-el" class="btn btn-danger hidden">Удалить элемент</button>
+                </div>
+
+                                <!-- Настройки анимации появления окна (только для DFrame) -->
+                <div id="group-animation" class="anim-section">
+                    <hr class="prop-divider">
+                    <h3>Анимация появления</h3>
+
+                    <div class="prop-group">
+                        <label>Тип анимации:</label>
+                        <select id="prop-anim-type">
+                            <option value="none">Нет анимации</option>
+                            <option value="slide">Слайд</option>
+                            <option value="card">Раздача карты</option>
+                            <option value="fade">Затемнение (Fade)</option>
+                        </select>
+                    </div>
+
+                    <!-- Направление для Слайда и Раздачи карты -->
+                    <div class="prop-group hidden" id="anim-dir-group">
+                        <label>Направление:</label>
+                        <select id="prop-anim-dir">
+                            <option value="bottom">Снизу</option>
+                            <option value="top">Сверху</option>
+                            <option value="left">Слева</option>
+                            <option value="right">Справа</option>
+                        </select>
+                    </div>
+
+                    <!-- Длительность анимации -->
+                    <div class="prop-group hidden" id="anim-time-group">
+                        <label>Время анимации: <span id="anim-time-val">0.4</span> сек.</label>
+                        <input type="range" id="prop-anim-time" min="0.1" max="2.0" step="0.1" value="0.4">
+                    </div>
+
+                    <!-- Специальные настройки для "Раздачи карты" -->
+                    <div id="anim-card-group" class="hidden">
+                        <label class="checkbox-inline">
+                            <input type="checkbox" id="prop-card-random" checked>
+                            Рандомный угол (5° – 15°)
+                        </label>
+
+                        <div class="prop-group hidden" id="card-angle-slider-wrap">
+                            <label>Угол наклона: <span id="card-angle-val">8</span>°</label>
+                            <input type="range" id="prop-card-angle" min="-25" max="25" step="1" value="8">
+                        </div>
+                    </div>
+
+                    <button type="button" id="btn-test-anim" class="btn btn-secondary hidden">▶ Проиграть анимацию</button>
+                </div>
+
+                 <!-- Настройки стиля самого окна (только для DFrame) -->
+                <div id="group-frame-style" class="frame-style-section">
+                    <hr class="prop-divider">
+                    <h3>Стиль окна (DFrame)</h3>
+
+                    <div class="prop-row">
+                        <div class="prop-group">
+                            <label>Фон окна:</label>
+                            <input type="color" id="prop-frame-bg" value="#22262c">
+                        </div>
+                        <div class="prop-group">
+                            <label>Фон шапки:</label>
+                            <input type="color" id="prop-frame-header" value="#1e6fb8">
+                        </div>
+                    </div>
+
+                    <div class="prop-group">
+                        <label>Прозрачность фона: <span id="frame-alpha-val">240</span></label>
+                        <input type="range" id="prop-frame-alpha" min="50" max="255" step="5" value="240">
+                    </div>
+
+                    <div class="prop-group">
+                        <label>Скругление углов: <span id="frame-radius-val">4</span> px</label>
+                        <input type="range" id="prop-frame-radius" min="0" max="24" step="2" value="4">
+                    </div>
+
+                    <label class="checkbox-inline">
+                        <input type="checkbox" id="prop-frame-blur">
+                        Размытие фона (Blur)
+                    </label>
+
+                    <div class="prop-group hidden" id="frame-blur-wrap">
+                        <label>Сила размытия: <span id="frame-blur-val">4</span></label>
+                        <input type="range" id="prop-frame-blur-amt" min="1" max="10" step="1" value="4">
+                    </div>
+
+                    <div class="prop-row">
+                        <div class="prop-group">
+                            <label>Обводка окна (px):</label>
+                            <input type="number" id="prop-frame-border-w" value="0" min="0" max="10">
+                        </div>
+                        <div class="prop-group">
+                            <label>Цвет обводки:</label>
+                            <input type="color" id="prop-frame-border-col" value="#1194f0">
+                        </div>
+                    </div>
+
+                    <div class="prop-group" style="margin-top: 8px;">
+                        <label>Позиция на экране:</label>
+                        <select id="prop-frame-anchor">
+                            <option value="center">По центру экрана</option>
+                            <option value="top-center">Сверху по центру</option>
+                            <option value="bottom-center">Снизу по центру</option>
+                            <option value="top-left">Верхний левый угол</option>
+                            <option value="top-right">Верхний правый угол</option>
+                            <option value="bottom-left">Нижний левый угол</option>
+                            <option value="bottom-right">Нижний правый угол</option>
+                            <option value="custom">Свободная позиция (X, Y)</option>
+                        </select>
+                    </div>
+
+                    <label class="checkbox-inline">
+                        <input type="checkbox" id="prop-frame-invisible">
+                        Невидимое окно (без фона и шапки)
+                    </label>
+
+                    <label class="checkbox-inline">
+                        <input type="checkbox" id="prop-frame-draggable" checked>
+                        Перетаскиваемый (Draggable)
+                    </label>
+
+                    <label class="checkbox-inline">
+                        <input type="checkbox" id="prop-frame-closebtn" checked>
+                        Показывать кнопку закрытия
+                    </label>
+
+                    <label class="checkbox-inline">
+                        <input type="checkbox" id="prop-frame-mouse" checked>
+                        Используется мышью (MouseInput)
+                    </label>
+
+                    <label class="checkbox-inline">
+                        <input type="checkbox" id="prop-frame-keyboard" checked>
+                        Используется клавиатурой (KeyboardInput)
+                    </label>
+
+
+                </div>
+
+                <!-- Настройка привязки Dock (для дочерних элементов) -->
+                <div id="group-dock">
+                    <div class="prop-group">
+                        <label>Привязка (Dock):</label>
+                        <select id="prop-dock">
+                            <option value="NODOCK">Нет (по координатам)</option>
+                            <option value="TOP">TOP (Прижать к верху)</option>
+                            <option value="BOTTOM">BOTTOM (Прижать к низу)</option>
+                            <option value="LEFT">LEFT (Прижать влево)</option>
+                            <option value="RIGHT">RIGHT (Прижать вправо)</option>
+                            <option value="FILL">FILL (Заполнить всё место)</option>
+                        </select>
+                    </div>
+
+                    <div class="prop-group hidden" id="group-dock-margin">
+                        <label>Отступ DockMargin (px):</label>
+                        <input type="number" id="prop-dock-margin" value="5" min="0" max="50">
+                    </div>
+                </div>
+
+                <!-- Настройки шрифта и выравнивания текста (для DLabel и DButton) -->
+                <div id="group-font" class="hidden">
+                    <div class="prop-group">
+                        <label>Выравнивание текста:</label>
+                        <select id="prop-text-align">
+                            <option value="left">Слева (4)</option>
+                            <option value="center">По центру (5)</option>
+                            <option value="right">Справа (6)</option>
+                        </select>
+                    </div>
+
+                    <div class="prop-row">
+                        <div class="prop-group">
+                            <label>Шрифт:</label>
+                            <input type="text" id="prop-font-custom" class="hidden" placeholder="Имя .ttf шрифта" style="margin-top: 5px;">
+                            <select id="prop-font-family">
+                                <option value="DermaDefault">DermaDefault</option>
+                                <option value="Roboto">Roboto</option>
+                                <option value="Impact">Impact</option>
+                                <option value="Tahoma">Tahoma</option>
+                                <option value="Arial">Arial</option>
+                                <option value="Verdana">Verdana</option>
+                                <option value="Trebuchet MS">Trebuchet MS</option>
+                                <option value="Segoe UI">Segoe UI</option>
+                                <option value="Georgia">Georgia</option>
+                                <option value="Comic Sans MS">Comic Sans MS</option>
+                                <option value="Consolas">Consolas</option>
+                                <option value="custom">Свой шрифт...</option>
+                            </select>
+                        </div>
+
+                        <div class="prop-group">
+                            <label>Размер (px):</label>
+                            <input type="number" id="prop-font-size" value="14" min="8" max="96">
+                        </div>
+                    </div>
+
+                    <label class="checkbox-inline">
+                        <input type="checkbox" id="prop-font-outline">
+                        Контур текста (Outline)
+                    </label>
+                </div>
+
+
+            </div>
+        </aside>
+
+        <!-- Плавающая кнопка выхода из чистого предпросмотра -->
+        <button id="btn-exit-preview" class="btn btn-primary exit-preview-btn hidden">👁 Вернуться в редактор</button>
+    </main>
+
+    <!-- Модальное окно для вывода готового GLua кода -->
+    <div id="code-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Готовый клиентский GLua код</h3>
+                <button id="btn-close-modal" class="close-modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <p class="hint">Вставьте этот код в клиентский файл (например, <code>lua/autorun/client/cl_menu.lua</code>):</p>
+                <textarea id="glua-output" readonly spellcheck="false"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-copy-code" class="btn btn-primary">Скопировать код</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
