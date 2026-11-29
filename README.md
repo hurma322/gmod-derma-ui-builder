@@ -1,8 +1,8 @@
 # GMod Derma UI Builder — Visual GLua Code Generator
 
-![Garry's Mod]
-![GLua]
-![HTML/CSS/JS]
+[Garry's Mod]
+[GLua]
+[HTML/CSS/JS]
 
 **[English](#english) | [Русский](#русский)**
 
