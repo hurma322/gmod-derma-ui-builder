@@ -10,7 +10,7 @@
 
 ## English
 
-**GMod Derma UI Builder** is a free, browser-based visual editor for designing **Garry's Mod Derma VGUI interfaces** and custom **HUD elements**, exporting them into clean, ready-to-use client-side **GLua** code.
+**GMod Derma UI Builder** is a free, browser-based visual editor for designing **Garry's Mod Derma VGUI interfaces**, exporting them into clean, ready-to-use client-side **GLua** code.
 
 ### ✨ Key Features
 * **12 Derma VGUI Components**: `DFrame`, `DButton`, `DLabel`, `DImage`, `DNumSlider`, `DCheckBoxLabel`, `DTextEntry`, `DPanel`, `DScrollPanel`, `DComboBox`, `DModelPanel`, `DProgress`, and `DPropertySheet` (Tabs).
@@ -44,7 +44,7 @@
 
 ## Русский
 
-**GMod Derma UI Builder** — это бесплатный визуальный веб-редактор для создания пользовательских интерфейсов **Derma VGUI и HUD-элементов в Garry's Mod** с автоматической генерацией чистого клиентского **GLua-кода**.
+**GMod Derma UI Builder** — это бесплатный визуальный веб-редактор для создания пользовательских интерфейсов **Derma VGUI в Garry's Mod** с автоматической генерацией чистого клиентского **GLua-кода**.
 
 ### ✨ Основные возможности
 * **12 элементов Derma**: `DFrame`, `DButton`, `DLabel`, `DImage`, `DNumSlider`, `DCheckBoxLabel`, `DTextEntry`, `DPanel`, `DScrollPanel`, `DComboBox`, `DModelPanel`, `DProgress` и `DPropertySheet` (Вкладки).
